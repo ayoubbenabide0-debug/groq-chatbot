@@ -2,19 +2,109 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>My AI Chatbot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groq AI Chat</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h1>My AI Chatbot</h1>
+<div class="app">
 
-    <div id="chat"></div>
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-    <input id="userInput" placeholder="Écris ton message...">
+        <div class="brand">
+            <div class="brand-icon">G</div>
+            <span>Groq AI</span>
+        </div>
 
-    <button onclick="sendMessage()">Send</button>
+        <button class="new-chat" onclick="location.reload()">
+            <span>＋</span> New conversation
+        </button>
 
-    <script src="script.js"></script>
+        <div class="history">
+            <p class="history-title">ESPACE PERSONNEL</p>
+            <p class="history-empty">Vos conversations apparaîtront ici.</p>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>My Account</strong>
+                    <small>Free Plan</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- Main -->
+    <main class="main">
+
+        <header class="topbar">
+            <div class="mobile-brand">Groq AI</div>
+            <span class="model">● Groq AI Assistant</span>
+            <span class="status">Online</span>
+        </header>
+
+
+        <section class="conversation">
+
+            <div class="welcome">
+                <div class="welcome-icon">✦</div>
+
+                <h1>Bonjour, comment puis-je<br>
+                    <span>vous aider aujourd'hui ?</span>
+                </h1>
+
+                <p>Posez vos questions, explorez vos idées et apprenez quelque chose de nouveau.</p>
+            </div>
+
+            <div id="chat"></div>
+
+        </section>
+
+
+        <footer class="input-area">
+
+            <div class="input-box">
+
+                <input
+                    id="userInput"
+                    type="text"
+                    placeholder="Écrivez votre message..."
+                    autocomplete="off"
+                >
+
+                <button onclick="sendMessage()" class="send-button" aria-label="Envoyer">
+                    ↑
+                </button>
+
+            </div>
+
+            <p class="disclaimer">
+                Groq AI peut parfois produire des réponses incorrectes.
+                Vérifiez les informations importantes.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+    document.getElementById("userInput").addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    });
+</script>
+
 </body>
 </html>
