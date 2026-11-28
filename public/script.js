@@ -11,6 +11,32 @@ async function sendMessage() {
 
     input.value = "";
 
+    // Personal responses
+    const lowerMessage = message.toLowerCase();
+
+    if (lowerMessage.includes("ميسان") || lowerMessage.includes("maysan")) {
+
+        chat.innerHTML +=
+            `<p><b>AI :</b> أحلى إنسانة ❤️</p>`;
+
+        chat.scrollTop = chat.scrollHeight;
+        return;
+    }
+
+    if (
+        lowerMessage.includes("من صنعك") ||
+        lowerMessage.includes("who created you") ||
+        lowerMessage.includes("who made you")
+    ) {
+
+        chat.innerHTML +=
+            `<p><b>AI :</b> صنعي Ayoub ❤️</p>`;
+
+        chat.scrollTop = chat.scrollHeight;
+        return;
+    }
+
+    // Connect to Groq API
     try {
 
         const response = await fetch("/chat", {
@@ -31,12 +57,19 @@ async function sendMessage() {
             `<p><b>AI :</b> ${escapeHTML(data.reply)}</p>`;
 
     } catch (error) {
-        chat.innerHTML += `<p>Erreur : ${escapeHTML(error.message)}</p>`;
+
+        chat.innerHTML +=
+            `<p>Erreur : ${escapeHTML(error.message)}</p>`;
     }
+
+    chat.scrollTop = chat.scrollHeight;
 }
 
 function escapeHTML(text) {
+
     const div = document.createElement("div");
+
     div.textContent = text;
+
     return div.innerHTML;
 }
